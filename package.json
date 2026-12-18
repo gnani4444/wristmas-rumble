@@ -1,0 +1,26 @@
+{
+  "name": "wristmas-rumble",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser fighting game with phone controllers and crowd-voted physics.",
+  "homepage": "https://wristmas-rumble-shipmas-ldn.nobleshrew65.chatgpt.site/",
+  "repository": "github:gnani4444/wristmas-rumble",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "phones": "node server.js --phones",
+    "build:site": "node build-site.mjs",
+    "artist": "node site-artist.js",
+    "test": "npm run build:site && node --test test/character-limit.test.js wristmas-site/test/worker.test.mjs wristmas-site/test/transport.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jersey-10": "^5.3.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

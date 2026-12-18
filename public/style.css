@@ -1,0 +1,141 @@
+@font-face {
+  font-family: Jersey;
+  src: url('/jersey.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  color: #fff;
+  font: 16px/1.4 system-ui, sans-serif;
+  background: #080e21;
+  --ink: #080e21;
+  --ice: #b9dbfa;
+  --gold: #ffdb61;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, p { margin: 0; }
+button, a {
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  border: 0;
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+button:disabled { opacity: .55; cursor: progress; }
+button:active { transform: translateY(2px); }
+[data-player="1"] { --team: #ff505b; --shade: #b12a48; --shine: #ff9796; }
+[data-player="2"] { --team: #3aa4ff; --shade: #2052bf; --shine: #8ddfff; }
+.puck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--team);
+  border: 3px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.puck::before {
+  content: '';
+  display: block;
+  background: var(--shine);
+  width: 25%;
+  height: 16%;
+  margin: 16% 0 0 17%;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+}
+.signal { display: inline-flex; align-items: center; gap: 9px; }
+.signal::before { content: ''; width: 9px; height: 9px; background: var(--gold); }
+.signal.live::before { background: #67efb2; }
+
+.remote {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+.remote main {
+  padding: max(env(safe-area-inset-top), 22px) 22px max(env(safe-area-inset-bottom), 12px);
+  margin: 0 auto;
+  max-width: 460px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 6px solid var(--team);
+}
+.remote header, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.remote h1 { font: 38px/1 Jersey, sans-serif; color: var(--shine); }
+.remote header .signal { font-size: 14px; }
+#pad {
+  touch-action: none;
+  position: relative;
+  width: min(78vw, 37svh, 320px);
+  margin: auto;
+  aspect-ratio: 1;
+  border: 2px solid #34476d;
+  border-radius: 50%;
+  background: #111e39;
+}
+#pad::before, #pad::after {
+  content: '';
+  position: absolute;
+  inset: 50% 7%;
+  height: 2px;
+  background: #34476d;
+}
+#pad::after { rotate: 90deg; }
+#pad i {
+  position: absolute;
+  inset: 4%;
+}
+#pad i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border: 9px solid transparent;
+  border-top: none;
+  border-bottom: 10px solid var(--ice);
+}
+#pad i:nth-child(2) { rotate: 90deg; }
+#pad i:nth-child(3) { rotate: 180deg; }
+#pad i:nth-child(4) { rotate: 270deg; }
+#pad .puck { z-index: 1; }
+.feedback { text-align: center; }
+#readout { font: 32px/1 Jersey, sans-serif; white-space: pre; font-variant-numeric: tabular-nums; }
+#hint { margin: 8px auto; max-width: 34ch; color: var(--ice); min-height: 2.8em; }
+.remote button {
+  width: 100%;
+  min-height: 48px;
+  font-weight: 600;
+  border-radius: 8px;
+  touch-action: none;
+}
+.remote .primary, #fire, #power {
+  color: var(--ink);
+  background: white;
+  font: 32px/1 Jersey, sans-serif;
+  min-height: clamp(64px, 11svh, 100px);
+  margin-bottom: 8px;
+}
+#power { background: var(--shine); }
+#power.armed { background: var(--gold); }
+#leave { color: var(--ice); font-size: 14px; }
+@media (max-height: 650px) {
+  .remote main { gap: 5px; padding-top: 10px; }
+  #pad { width: min(31svh, 65vw); }
+  #hint { font-size: 14px; }
+}

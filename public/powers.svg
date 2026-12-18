@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <style>
+    svg > g { display: none }
+    svg > g:target { display: inline }
+    .edge { stroke: #080e21; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round }
+    .line { fill: none; stroke-linejoin: round; stroke-linecap: round }
+  </style>
+  <defs>
+    <linearGradient id="roast" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffd77c"/><stop offset=".55" stop-color="#d48a45"/><stop offset="1" stop-color="#894433"/>
+    </linearGradient>
+    <linearGradient id="chrome" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffcf1"/><stop offset=".46" stop-color="#fff"/><stop offset=".48" stop-color="#9ac6ee"/><stop offset="1" stop-color="#4985c4"/>
+    </linearGradient>
+    <radialGradient id="purple">
+      <stop stop-color="#10132d"/><stop offset=".55" stop-color="#35206c"/><stop offset="1" stop-color="#7147e3"/>
+    </radialGradient>
+    <linearGradient id="glaze" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e4fdff"/><stop offset=".46" stop-color="#80efff"/><stop offset="1" stop-color="#367af0"/>
+    </linearGradient>
+    <linearGradient id="flare" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffac8"/><stop offset=".6" stop-color="#ffcf52"/><stop offset="1" stop-color="#f56d36"/>
+    </linearGradient>
+    <radialGradient id="blink">
+      <stop stop-color="#0c1736"/><stop offset=".7" stop-color="#264b9a"/><stop offset="1" stop-color="#b884ff"/>
+    </radialGradient>
+    <path id="pin" d="M0-5 1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z"/>
+  </defs>
+
+  <g id="lightning">
+    <path class="line" stroke="#649df5" stroke-width="2" d="M7 18v-5h6m22 0h6v5M7 33v5h6m22 0h6v-5"/>
+    <path class="line" stroke="#83dfff" stroke-width="1.6" d="m10 25 5-3 3 3m14 5 3-3 6 2M10 32l4-3m22-6 4-3"/>
+    <path class="edge" fill="#8865b9" d="M8 14c-2-4 3-8 7-7 3-6 11-7 16-2 5-1 10 2 10 7 5 4-1 8-7 8H16c-6 0-11-1-8-6Z"/>
+    <path fill="#b2b8ed" d="M11 12c2-3 5-4 7-3 5-6 10-5 14-2 4 0 6 1 8 4-6-1-10-2-14 0-5-2-10-1-15 1Z"/>
+    <path class="edge" fill="url(#flare)" d="m27 10-13 17h9l-4 17 17-21H26l6-13Z"/>
+    <path fill="#fffdd1" d="m27 13-9 12h9l-4 11 10-12h-9l5-11Z"/>
+    <use href="#pin" transform="translate(9 7) scale(.61)" fill="#fcefa2"/>
+    <use href="#pin" transform="translate(40 34) scale(.73)" fill="#d7f7ff"/>
+    <path class="line" stroke="#ffd580" stroke-width="2" d="M21 44h-5m10-1 5-1"/>
+  </g>
+
+  <g id="teleport">
+    <ellipse class="edge" cx="33.5" cy="24" rx="10.5" ry="18.5" fill="url(#blink)" transform="rotate(15 33.5 24)"/>
+    <ellipse class="line" cx="33.5" cy="24" rx="8.2" ry="16" stroke="#ae95ff" stroke-width="2.4" transform="rotate(15 33.5 24)"/>
+    <path class="line" d="M36 8c8 3 5 18 1 25-2 3-4 5-7 7" stroke="#a9fbff" stroke-width="1.8"/>
+    <path class="line" d="M15 7C8 9 4 21 4 30c0 5 2 9 5 10m1-28C3 23 2 31 6 36" stroke="#7a65e8" stroke-width="2.4"/>
+    <path class="edge" fill="url(#glaze)" d="M5 26h13l-1-5 13 7-15 6 2-5H5Z"/>
+    <path fill="#e4fdff" d="M8 26h12l-1-2 8 4-10 2 1-2H8Z"/>
+    <path class="line" d="M28 17c2-4 6-6 7-2 1 3-4 6-3 9 1 3 2 3 4 1m-6 7 4-3" stroke="#efbaee" stroke-width="1.7"/>
+    <use href="#pin" transform="translate(18 11) scale(.7)" fill="#cffbff"/>
+    <use href="#pin" transform="translate(38 39) scale(.7)" fill="#f2caff"/>
+    <circle cx="20" cy="39" r="1.6" fill="#9deaff"/><circle cx="23" cy="6" r="1.5" fill="#f3caff"/>
+  </g>
+
+  <g id="spud">
+    <path class="line" stroke="#f8b6a7" stroke-width="2" d="M20 12c-4-2 2-5 0-9m8 8c-3-3 3-4 2-8m5 11c-2-3 3-4 3-7"/>
+    <path class="line" stroke="#ff8d5a" stroke-width="3" d="M7 25l8-3M4 32l9-2m-2 10 9-3"/>
+    <path class="edge" fill="url(#roast)" d="M15 20c3-4 5-5 11-5 5-4 12 0 15 6 7 8-2 17-10 17-5 4-10 2-13-1-8-1-10-11-3-17Z"/>
+    <path fill="#ffe4a5" d="M15 25c2-5 7-8 12-7 2-2 6-2 9 0-6 1-5 3-10 3-5 0-7 3-11 4Z"/>
+    <path fill="#a25936" d="M16 30c2-3 5-2 7 1-1 2-6 3-7-1Zm12-7c1-2 6-1 6 1-1 2-5 1-6-1Zm4 7c1-2 6-2 7 0-2 3-6 3-7 0Zm-7 6c2-1 3 0 4 1l-3 1Z"/>
+  </g>
+
+  <g id="knives">
+    <path class="line" stroke="#78bfff" stroke-width="2.6" d="m7 22 11-12M5 30l8-8m16 17 9-10"/>
+    <g transform="rotate(-44 24 24)">
+      <path class="edge" fill="url(#chrome)" d="M18 18h15c5 0 9 2 14 5-7 5-12 6-17 6H17Z"/>
+      <path fill="#fff" d="M20 26h14l11-3c-5 4-10 5-16 5h-9Z"/>
+      <path class="edge" fill="#613448" d="M4 21c0-2 2-3 4-3l12 1v9l-12 1c-3 0-4-1-4-3Z"/>
+      <path class="line" stroke="#ffd489" stroke-width="2" d="M9 23h.1m5 0h.1m6-5v11"/>
+    </g>
+    <use href="#pin" transform="translate(38 10) scale(.8)" fill="#f8feff"/>
+  </g>
+
+  <g id="vortex">
+    <path class="edge" fill="url(#purple)" d="M42 24a18 18 0 1 1-36 0 18 18 0 1 1 36 0Z"/>
+    <path fill="#ac78ff" d="M13 35c12 7 26-3 25-12-1-8-11-11-17-6-7 4-4 12 1 11-5-4 2-10 7-7 7 2 3 11-3 13-4 2-9 2-13 1Z"/>
+    <path fill="#74d9ff" d="M9 25c0-11 12-18 20-15-6 0-10 2-13 6-4 4-4 10-1 13 4 5 12 3 14-1-1 7-12 9-17 4-3-3-3-5-3-7Z"/>
+    <path class="line" stroke="#f1bfff" stroke-width="1.5" d="M34 15c-2-2-6-3-10-2m5 26c4-1 9-4 11-8"/>
+    <use href="#pin" transform="translate(24 24) scale(.57)" fill="#e4d5ff"/>
+    <use href="#pin" transform="translate(38 8) scale(.58)" fill="#ffdd95"/>
+    <circle cx="6" cy="35" r="1.5" fill="#d6fbff"/>
+  </g>
+
+  <g id="frost">
+    <path class="line" stroke="#4d9df3" stroke-width="2.5" d="M5 38l10-8M6 44l9-7m6 5 5-6"/>
+    <path class="edge" fill="url(#glaze)" d="m11 31 2-11 8-3 2-9 16-4 4 10-4 14-9 3-5 8-11 1Z"/>
+    <path fill="#4f8ff0" d="m14 32 5 2 9-15 6-1 5-14 4 10-4 14-10 3-4 8-11 1Z"/>
+    <path fill="#cbfaff" d="m14 23 10-3 2-10 13-6-10 15-3 11-8 4-4-2Z"/>
+    <path class="line" stroke="#e9ffff" stroke-width="1.6" d="m19 23 5-2 3-9 8-4"/>
+    <use href="#pin" transform="translate(9 13) scale(.8)" fill="#cef9ff"/>
+    <use href="#pin" transform="translate(40 34) scale(.75)" fill="#b2eaff"/>
+  </g>
+
+  <g id="nova">
+    <path class="line" stroke="#fd825e" stroke-width="2.4" d="M11 15a16 16 0 0 1 22-5m6 9a16 16 0 0 1-7 20m-10 2a16 16 0 0 1-13-8"/>
+    <path class="edge" fill="url(#flare)" d="m24 4 4 13 10-7-7 11 13 3-13 4 7 10-10-7-4 13-4-13-10 7 7-10-13-4 13-3-7-11 10 7Z"/>
+    <path fill="#fffbd3" d="m24 13 2 8 7 3-7 2-2 9-2-9-8-2 8-3Z"/>
+    <path fill="#ed7836" d="m29 28 7 8-8-5-4 10 1-12Z"/>
+    <circle cx="7" cy="9" r="1.8" fill="#ffe999"/><circle cx="40" cy="41" r="1.5" fill="#ffbd74"/>
+  </g>
+
+  <g id="dash">
+    <path class="line" stroke="#79c0ff" stroke-width="2" d="m5 24 10-10m9 29 10-10M5 32l5-5"/>
+    <path class="edge" fill="#f65755" d="M20 27c-7 0-12 5-14 15 9 0 15-4 18-11Z"/>
+    <path fill="#ffb549" d="M19 29c-6 3-8 5-9 10 5-2 9-4 12-8Z"/>
+    <path class="edge" fill="#e95060" d="m18 18-5 1-5 8 11-1m10 3-1 10 8-7 1-6"/>
+    <path class="edge" fill="#ecfaff" d="M17 22c4-10 13-15 24-17 0 10-4 20-15 26l-9-1Z"/>
+    <path fill="#aacff4" d="M20 30c8-4 17-13 21-25-1 12-4 19-15 26Z"/>
+    <path fill="#ff5763" d="M32 8c3-1 6-2 9-3 0 4-1 7-2 10Z"/>
+    <circle class="edge" cx="30" cy="17.5" r="4.2" fill="#49dcf2"/>
+    <path class="line" stroke="#e2fdff" stroke-width="1.5" d="m28 18 1-2 2-.5"/>
+  </g>
+
+  <g id="shield">
+    <path class="line" stroke="#75b9ff" stroke-width="2" d="M7 17 4 21l1 8m32 8 6-5 1-5"/>
+    <path class="edge" fill="#654fc4" d="m24 5 15 5 1 12c0 10-7 17-16 21C14 39 8 32 8 22l1-12Z"/>
+    <path fill="url(#glaze)" d="m24 8 13 5v9c0 8-5 14-13 18-8-4-13-10-13-18v-9Z"/>
+    <path fill="#2780cf" d="M24 12v25c7-4 11-9 11-15v-8Z"/>
+    <path fill="#e6fdff" d="m24 12-10 3v7c0 5 2 9 5 12-3-6-3-11-2-18Z"/>
+    <path fill="#e8ffff" d="m24 16 2 5 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+    <use href="#pin" transform="translate(38 11) scale(.58)" fill="#f4feff"/>
+  </g>
+
+  <g id="spread">
+    <path class="line" stroke="#ff9378" stroke-width="2.3" d="m7 30 8-8M6 37l11-10m-3 15 9-7"/>
+    <path class="edge" fill="#f35d64" d="M12 21c5-8 8-13 13-15 4-2 8 2 6 6-2 4-7 7-19 9Z"/>
+    <path class="edge" fill="#ff9a57" d="M15 29c8-9 14-13 19-13 5 0 8 5 4 8-4 4-10 5-23 5Z"/>
+    <path class="edge" fill="#ea4977" d="M22 36c8-8 13-8 18-7 5 0 6 5 3 8-4 4-10 4-21-1Z"/>
+    <path class="line" stroke="#fff5ad" stroke-width="2" d="M23 11c2-2 4-2 5-1m3 10 4-.5m1 13 4 1"/>
+    <use href="#pin" transform="translate(37 8) scale(.5)" fill="#fff8ca"/>
+  </g>
+</svg>

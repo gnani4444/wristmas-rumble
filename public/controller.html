@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Controller · Wristmas Rumble</title>
+  <link rel="icon" href="data:,">
+  <link rel="modulepreload" href="/tilt.js">
+  <link rel="preload" href="/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/picker.css">
+  <script type="module" src="/controller.js"></script>
+</head>
+<body class="remote">
+  <main>
+    <header>
+      <h1>Player <span id="number"></span></h1>
+      <span class="signal" id="signal" role="status">Connecting</span>
+    </header>
+    <section class="fighter-row" id="fighter-row" aria-label="Fighter" hidden>
+      <div class="fighter-summary">
+        <span class="fighter-frame" id="fighter-frame">
+          <img id="fighter-art" alt="" width="46" height="46">
+        </span>
+        <div aria-live="polite">
+          <strong id="fighter-name"></strong>
+          <small id="fighter-power"></small>
+          <small id="portrait-status" hidden></small>
+        </div>
+      </div>
+      <button id="choose-fighter" type="button" aria-haspopup="dialog" aria-controls="fighter-picker">Choose fighter</button>
+    </section>
+    <section id="vitals" class="vitals" aria-label="Fighter status" hidden>
+      <label>Health <meter id="health-meter" min="0" max="100" value="100"></meter></label>
+      <label>Power <meter id="power-meter" min="0" max="1" value="0"></meter></label>
+    </section>
+    <section id="pad" aria-label="Direction pad">
+      <i></i><i></i><i></i><i></i>
+      <div class="puck"></div>
+    </section>
+    <div class="feedback">
+      <output id="readout">Wristmas Rumble</output>
+      <p id="hint" role="status">Joining the arena…</p>
+    </div>
+    <div id="setup" hidden>
+      <button class="primary" id="enable">Enable motion</button>
+      <button id="touch">Use touch instead</button>
+    </div>
+    <div id="controls" hidden>
+      <p class="cast-label" id="cast-label">Power to cast</p>
+      <div class="cast-picker" id="cast-options" role="group" aria-labelledby="cast-label"></div>
+      <div class="actions">
+        <button id="fire">Fire</button>
+        <button id="power">Power</button>
+      </div>
+      <div class="actions">
+        <button id="centre">Re-centre</button>
+        <button id="switch">Use touch</button>
+      </div>
+    </div>
+    <button id="leave" hidden>Leave arena</button>
+  </main>
+  <dialog id="fighter-picker" aria-labelledby="picker-title">
+    <div class="picker-heading">
+      <h2 id="picker-title">Choose fighter</h2>
+      <button id="close-picker" type="button" aria-label="Close fighter picker">×</button>
+    </div>
+    <div class="picker-scroll">
+      <form id="design-form">
+        <label for="design-description">Design a fighter with Codex</label>
+        <div class="design-actions">
+          <button id="voice-fighter" type="button">Speak a fighter idea</button>
+          <button id="design-fighter" type="submit">Generate</button>
+        </div>
+        <div class="design-input">
+          <textarea id="design-description" maxlength="80" rows="1" placeholder="Or type your fighter idea"></textarea>
+          <div class="crafting-scene" id="crafting-scene" role="status" hidden>
+            <span class="crafting-art" aria-hidden="true">
+              <span class="crafting-model"><i></i></span>
+              <span class="crafting-spark"></span>
+            </span>
+            <span>Crafting your fighter…</span>
+          </div>
+        </div>
+        <p id="design-status" role="status"></p>
+      </form>
+      <form id="fighter-form">
+        <fieldset id="fighter-options">
+          <legend>Fighter sprite</legend>
+          <div id="sprite-options"></div>
+        </fieldset>
+        <div class="picker-fields">
+          <label for="name-input">Name</label>
+          <input id="name-input" type="text" maxlength="20" autocomplete="off">
+        </div>
+        <fieldset class="power-fieldset">
+          <legend>Equip 2 or 3 powers</legend>
+          <div id="power-options"></div>
+        </fieldset>
+      </form>
+    </div>
+    <div class="picker-footer">
+      <p id="power-status" role="status"></p>
+      <button class="picker-confirm" id="use-fighter" type="submit" form="fighter-form">Use this fighter</button>
+    </div>
+  </dialog>
+</body>
+</html>

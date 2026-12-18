@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wristmas Rumble</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/arena.css">
+  <link rel="stylesheet" href="/match.css">
+  <link rel="stylesheet" href="/loadout.css">
+  <link rel="preload" href="/volt.png" as="image">
+  <link rel="preload" href="/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="/arena.js"></script>
+</head>
+<body class="arena">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header class="bar">
+    <span class="signal" id="count" role="status">Connecting</span>
+    <a id="joinMac" class="start" href="#pair" hidden>Pair phones</a>
+    <a id="solo" href="#" hidden>Solo</a>
+    <div>
+      <button id="sound">Sound on</button>
+      <button id="guide">Controls</button>
+      <button id="about" aria-haspopup="dialog" aria-controls="aboutGame">About</button>
+      <button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen"><span></span></button>
+    </div>
+  </header>
+  <main>
+    <h1><canvas id="title" aria-label="Wristmas Rumble">Wristmas Rumble</canvas></h1>
+    <p id="instruction">Setting up the arena…</p>
+    <div class="duel">
+      <section data-player="1"></section>
+      <div id="spectators">
+        <div class="versus" aria-hidden="true">VS</div>
+        <a id="voteLink" target="_blank" rel="noreferrer" hidden><b>Audience</b><img alt="Join the audience"><span>Vote for chaos</span></a>
+        <span id="viewers"></span>
+      </div>
+      <section data-player="2"></section>
+    </div>
+    <button class="primary" id="retry" hidden>Retry connection</button>
+    <div class="lobby-actions">
+      <button id="fight" class="start">Fight vs CPU</button>
+      <button id="localDuel">2 on keyboard</button>
+    </div>
+    <p id="keys">WASD moves · F fires · G casts · Q swaps powers</p>
+  </main>
+  <template id="station">
+    <div class="shell">
+      <h2><canvas class="controller" width="18" height="12" aria-hidden="true"></canvas>Player <span></span></h2>
+      <div class="bay">
+        <a class="code" target="_blank" rel="noreferrer" hidden><img alt=""></a>
+        <div class="field" hidden>
+          <svg class="storm-seal" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+            <g stroke="#5bdfff" stroke-width="1.4">
+              <circle cx="90" cy="90" r="69" stroke-dasharray="32 6 5 3 5 3" />
+              <circle cx="90" cy="90" r="62" stroke-dasharray="2 7" stroke-width="4" />
+              <path d="M90 14 156 52V128L90 166 24 128V52Z" opacity=".6"/>
+            </g>
+            <g stroke="#faf7ce" stroke-width="2" fill="#ffe681">
+              <path d="M90 4 94 18 90 24 86 18Z M90 176 94 162 90 156 86 162Z M4 90 18 86 24 90 18 94Z M176 90 162 86 156 90 162 94Z"/>
+            </g>
+          </svg>
+          <img class="portrait" alt="">
+          <div class="bio"><strong></strong><span></span></div>
+          <span class="reading"></span>
+        </div>
+        <p class="standby">Connecting…</p>
+      </div>
+      <div class="state"><span class="signal">Waiting for phone</span><button class="choose-kit" type="button" aria-haspopup="dialog" hidden>Fighter &amp; powers</button></div>
+    </div>
+    <button class="release" hidden>Disconnect</button>
+  </template>
+  <section id="ring" hidden>
+    <canvas id="action"></canvas>
+    <div id="hud">
+      <div class="life" data-player="1"></div>
+      <output id="clock">60</output>
+      <div class="life" data-player="2"></div>
+    </div>
+    <div id="shout" aria-live="polite"></div>
+    <div id="result" hidden>
+      <img id="champion" alt="">
+      <h2 id="winner"></h2>
+      <p id="endNote"></p>
+      <div><button class="start" id="again">Rematch</button><button id="back">Lobby</button></div>
+    </div>
+    <div id="liveFeed">
+      <a id="smallVote" target="_blank" rel="noreferrer" hidden><img alt="Scan to vote"></a>
+      <div><strong id="headline"></strong><p id="ticker"></p></div>
+      <button id="pause">Pause</button>
+    </div>
+    <div id="mobileControls" hidden>
+      <div id="stick" aria-label="Drag to move"><i></i></div>
+      <button id="shoot">Fire</button>
+      <button id="super">Power</button>
+    </div>
+  </section>
+  <dialog id="aboutGame" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" tabindex="-1" autofocus>About Wristmas Rumble</h2>
+    <p>Fight the CPU or a friend in a 60-second arcade duel. Knock out your rival or finish with more health to win.</p>
+    <p>Share a keyboard or play with two phones.</p>
+    <ol>
+      <li id="pairStep" hidden>Select <b>Pair phones</b> on the big screen.</li>
+      <li>Scan one player code per phone.</li>
+      <li>Pick a fighter, powers and tilt or touch controls.</li>
+      <li>Press <b>Start fight</b> on the big screen.</li>
+    </ol>
+    <p>Watching? Scan the <b>Audience</b> code to vote for twists like a meteor shower.</p>
+    <form method="dialog"><button class="start">Got it</button></form>
+  </dialog>
+  <dialog id="help">
+    <h2>Controls</h2>
+    <p id="phoneHelp">Scan a player code. Pick a fighter, hold the phone in portrait and tap <b>Enable motion</b>. The audience scans the voting code.</p>
+    <dl>
+      <dt>Move</dt><dd>Tilt left, right, up or down. Return to centre to stop.</dd>
+      <dt>Re-centre</dt><dd>Hold still in your preferred position and tap Re-centre.</dd>
+      <dt>Fire</dt><dd>Shoot at your rival. Lead the shot by moving.</dd>
+      <dt>Power</dt><dd>Hold Power and flick up when your gold meter fills. In touch mode, tap Power.</dd>
+      <dt>Keyboard</dt><dd>Player 1 uses WASD, F and G. Press Q to switch powers. Player 2 uses arrows, K and L. Press O to switch. Esc pauses.</dd>
+    </dl>
+    <p>Win by knockout or finish with more health after 60 seconds. A crowd vote can change the physics three times per round.</p>
+    <a id="site" hidden target="_blank" rel="noreferrer">Open this arena in ChatGPT Sites</a>
+    <button class="primary" id="done">Got it</button>
+    <button id="stop" hidden>Stop phone access</button>
+  </dialog>
+</body>
+</html>
